@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi rutina</title>
+<meta name="theme-color" content="#1f5f5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi rutina">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f5f5b'/%3E%3Crect x='18' y='42' width='64' height='16' rx='4' fill='%23fff'/%3E%3Crect x='12' y='30' width='14' height='40' rx='4' fill='%23f2b66d'/%3E%3Crect x='74' y='30' width='14' height='40' rx='4' fill='%23f2b66d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231f5f5b'/%3E%3Crect x='18' y='42' width='64' height='16' rx='4' fill='%23fff'/%3E%3Crect x='12' y='30' width='14' height='40' rx='4' fill='%23f2b66d'/%3E%3Crect x='74' y='30' width='14' height='40' rx='4' fill='%23f2b66d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1c1b);--ink:light-dark(#152423,#ecf3f2);--mut:light-dark(#5f706e,#a5b8b5);--line:light-dark(#e1eae8,#263b39);--card:light-dark(#f5f9f8,#162826);--main:light-dark(#1f5f5b,#7cc8c0);--acc:#f2b66d;--done:light-dark(#2f7a55,#6fd29e)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2{font-family:Nunito,Inter,sans-serif;font-weight:800;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:640px;margin:0 auto}
+header{background:#1f5f5b;color:#fff;padding:calc(24px + env(safe-area-inset-top)) 16px 0}
+header h1{font-size:clamp(32px,8vw,42px)}
+header p{margin:6px 0 14px;opacity:.9;font-size:15px}
+.phase{display:flex;gap:6px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;margin-bottom:14px}
+.phase button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:#fff;font-size:14px;font-weight:600}
+.phase button[aria-pressed=true]{background:#fff;color:#1f5f5b}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:16px}
+nav button{min-height:60px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:14px;padding:6px 4px;font-size:13px;line-height:1.2}
+nav button b{display:block;font-size:16px;font-family:Nunito,sans-serif}
+nav button[aria-selected=true]{background:var(--acc);color:#1b2b2a;border-color:var(--acc)}
+main{padding:20px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.top h2{font-size:clamp(24px,6vw,30px)}
+.pct{font-weight:600;color:var(--main);white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--main);transition:width .3s}
+.tip{background:var(--card);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;color:var(--mut);margin-bottom:16px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+li.done{border-color:var(--done)}
+li.cardio{border-style:dashed}
+.row{display:flex;gap:12px;align-items:flex-start}
+.chk{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:transparent;font-size:22px;font-weight:700;display:grid;place-items:center}
+li.done .chk{background:var(--done);border-color:var(--done);color:#fff}
+.nm{font-weight:600;line-height:1.3}
+li.done .nm{color:var(--done)}
+.meta{font-size:14px;color:var(--mut);margin-top:2px}
+.meta b{color:var(--ink);font-weight:600}
+.how{font-size:13px;color:var(--mut);margin-top:4px}
+.txt{flex:1}
+.pic{flex:none;width:76px;height:76px;border-radius:12px;background:light-dark(#ffffff,#0f1c1b);border:1px solid var(--line);padding:4px}
+.pic .m{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pic .m .c{stroke:var(--mut);stroke-width:2.5;stroke-dasharray:4 4}
+.pic .f{fill:none;stroke:var(--main);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.pic .f circle{fill:var(--main);stroke:none}
+.ref{font-size:14px;color:var(--mut);margin-top:4px}.ref b{color:var(--main)}
+.vid{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;padding:4px 12px;border-radius:99px;background:light-dark(#e6f1ef,#1f3a37);color:var(--main);font-size:14px;font-weight:600;text-decoration:none}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 56px}
+.set{width:44px;height:44px;border-radius:50%;border:2px solid var(--main);background:transparent;color:var(--main);font-weight:600}
+.set[aria-pressed=true]{background:var(--main);color:#fff}
+.wt{margin:10px 0 0 56px}
+.wt input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.foot{margin-top:24px;display:grid;gap:10px}
+.foot>button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.ask{display:none;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.ask.on{display:flex}
+.ask button{min-height:44px;border-radius:10px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ask .y{background:var(--main);color:#fff;border-color:var(--main)}
+.guide{margin-top:28px;font-size:14px;color:var(--mut)}
+.guide h3{font-family:Nunito,sans-serif;color:var(--ink);font-size:18px;margin:0 0 6px}
+.guide p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>Mi rutina</h1>
+  <p>4 días · ~60 min · termina siempre con cardio</p>
+  <div class="phase" role="group" aria-label="Etapa">
+    <button id="ph1" data-ph="inicio">Semanas 1–2 · 2 series</button>
+    <button id="ph2" data-ph="normal">Desde semana 3</button>
+  </div>
+  <nav id="tabs" role="tablist" aria-label="Días"></nav>
+</div></header>
+<main><div class="w" id="view"></div>
+<div class="w guide">
+  <h3>Cómo hacerlo</h3>
+  <p><b>Peso:</b> uno con el que termines cada serie sintiendo que te quedaban 2–3 repeticiones. Nunca hasta no poder más.</p>
+  <p><b>Descanso:</b> 60–90 segundos entre series. Antes de empezar, 5 minutos de bici o caminata suave.</p>
+  <p><b>Pesos de partida:</b> son una referencia. Cada máquina pesa distinto, así que si el peso sugerido te cuesta demasiado, bájalo, y si te resulta muy fácil, súbelo un poco. Algunas máquinas marcan en libras (1 kg ≈ 2,2 lb).</p>
+  <p><b>Para avanzar:</b> cuando todas las series te salgan fáciles con las repeticiones máximas, sube un poco: <b>1–2 kg en mancuernas</b> o <b>2,5–5 kg en máquinas</b>. Anota el peso que usas para acordarte la próxima vez. Lo normal es subir algo cada 1–3 semanas.</p>
+  <p><b>Videos:</b> el botón "Ver cómo se hace" abre una búsqueda en YouTube del ejercicio. Elige un video corto de técnica y fíjate sobre todo en la postura.</p>
+  <p><b>Cardio:</b> a un ritmo en que puedas conversar. Un día a la semana puedes hacer intervalos: 1 min más fuerte y 2 min suave, 6 a 8 veces.</p>
+</div></main>
+
+<script>
+{
+const DAYS=[
+ {id:"d1",ab:"Día 1",t:"Piernas",tip:"Cuádriceps y glúteo.",ex:[
+  ["Prensa de piernas",3,"10–12","","20–30 kg (sin contar el carro)","prensa de piernas tecnica correcta","prensa"],
+  ["Sentadilla a un banco",3,"10","Sentarse y pararse del banco, con o sin mancuerna al pecho","Peso corporal → luego mancuerna de 4–6 kg","sentadilla a banco box squat principiantes","banco"],
+  ["Extensión de cuádriceps en máquina",2,"12","","10–15 kg","extension de cuadriceps maquina tecnica","extension"],
+  ["Abductores en máquina",2,"15","","20–25 kg","maquina abductores gluteo tecnica","abductor"],
+  ["Elevación de talones (gemelos)",2,"12","","Peso corporal, o 10–20 kg en máquina","elevacion de talones gemelos tecnica","gemelos"],
+  ["Cardio: bici o elíptica",0,"20–30 min suave","","Ritmo en que puedas conversar","","bici"]]},
+ {id:"d2",ab:"Día 2",t:"Espalda y brazos",tip:"Espalda, postura y bíceps.",ex:[
+  ["Jalón al pecho en polea",3,"10–12","","15–20 kg","jalon al pecho polea tecnica correcta","jalon"],
+  ["Remo sentado en máquina o polea",3,"10–12","","15–20 kg","remo sentado polea tecnica","remo"],
+  ["Face pull en polea",2,"12","Tirar la cuerda hacia la cara, codos altos","5–10 kg","face pull polea tecnica","facepull"],
+  ["Curl de bíceps con mancuernas",2,"12","","3–4 kg por mano","curl de biceps mancuernas tecnica","curl"],
+  ["Plancha con rodillas apoyadas",3,"20–30 s","","Peso corporal","plancha con rodillas apoyadas principiantes","plancha"],
+  ["Cardio: trotadora caminando con inclinación (5–8%)",0,"20–30 min","","5–5,5 km/h con 5–8% de inclinación","","trotadora"]]},
+ {id:"d3",ab:"Día 3",t:"Glúteo y core",tip:"Glúteo, parte de atrás de la pierna y abdomen.",ex:[
+  ["Puente de glúteo en el suelo",3,"12","Con una mancuerna sobre la cadera cuando sea fácil","Peso corporal → luego mancuerna de 8–10 kg","puente de gluteo en el suelo tecnica","puente"],
+  ["Peso muerto rumano con mancuernas livianas",3,"10","Espalda recta, bajar llevando la cadera hacia atrás","4–6 kg por mano","peso muerto rumano mancuernas principiantes","rdl"],
+  ["Curl femoral en máquina",2,"12","","10–15 kg","curl femoral maquina tecnica","femoral"],
+  ["Patada de glúteo en polea o máquina",2,"12 por pierna","","5–10 kg","patada de gluteo en polea tecnica","patada"],
+  ["Dead bug",2,"8 por lado","Acostada boca arriba, bajar brazo y pierna contrarios","Peso corporal","dead bug ejercicio abdomen tecnica","deadbug"],
+  ["Cardio: bici o elíptica",0,"20–30 min suave","","Ritmo en que puedas conversar","","bici"]]},
+ {id:"d4",ab:"Día 4",t:"Pecho y hombros",tip:"Pecho, hombros y tríceps.",ex:[
+  ["Press de pecho en máquina",3,"10–12","","10–15 kg","press de pecho en maquina tecnica","pecho"],
+  ["Press de hombros en máquina o mancuernas sentada",3,"10","","3–5 kg por mano (o 10 kg en máquina)","press de hombros sentado mancuernas tecnica","hombros"],
+  ["Elevaciones laterales con mancuernas livianas",2,"12","","2–3 kg por mano","elevaciones laterales mancuernas tecnica","laterales"],
+  ["Extensión de tríceps en polea",2,"12","","5–10 kg","extension de triceps en polea tecnica","triceps"],
+  ["Pallof press en polea",2,"10 por lado","De lado a la polea, estirar los brazos sin dejar que te gire","5–10 kg","pallof press tecnica","pallof"],
+  ["Cardio: remo, elíptica o trotadora con inclinación",0,"20–30 min","","Ritmo en que puedas conversar","","eliptica"]]}
+];
+const IC={
+prensa:['<path d="M18 85 L32 44"/><path d="M38 82 L88 30"/><path d="M66 16 L90 30 L80 46 L57 32 Z"/>','<circle cx="28" cy="36" r="7"/><path d="M30 44 L40 70 L56 52 L68 40 M33 52 L44 62"/>'],
+banco:['<rect x="58" y="64" width="30" height="22" rx="3"/>','<circle cx="46" cy="20" r="7"/><path d="M48 28 L60 58 L38 62 L40 86 M50 38 L32 42"/>'],
+extension:['<path d="M28 26 L30 70 L62 70 M50 70 L50 88 M22 88 L70 88"/><circle cx="84" cy="66" r="5"/>','<circle cx="34" cy="20" r="7"/><path d="M34 28 L36 64 L60 64 L84 58 M36 42 L50 54"/>'],
+abductor:['<path d="M30 60 L70 60"/><path d="M14 62 L14 88 M86 62 L86 88"/>','<circle cx="50" cy="20" r="7"/><path d="M50 28 L50 58 L24 70 L22 88 M50 58 L76 70 L78 88 M50 38 L36 52 M50 38 L64 52"/>'],
+gemelos:['<rect x="30" y="82" width="40" height="8"/><path d="M82 62 L82 32 M76 40 L82 32 L88 40"/>','<circle cx="50" cy="12" r="7"/><path d="M50 20 L50 50 L46 80 M50 50 L56 80 M50 28 L40 46 M50 28 L60 46"/>'],
+bici:['<circle cx="28" cy="74" r="13"/><circle cx="76" cy="74" r="13"/><path d="M28 74 L46 52 L70 52 L76 74 M46 52 L40 42 M70 52 L72 38 L80 38"/>','<circle cx="44" cy="20" r="7"/><path d="M46 28 L44 50 L58 64 M46 32 L72 38"/>'],
+jalon:['<path d="M84 8 L84 92 M22 16 L78 16 M36 72 L64 72 M50 72 L50 90"/>','<circle cx="50" cy="42" r="7"/><path d="M50 50 L50 70 L66 74 L66 88 M50 54 L32 32 L28 18 M50 54 L68 32 L72 18"/>'],
+remo:['<path d="M90 48 L90 88 M84 88 L96 88 M14 80 L62 80 M18 66 L18 80"/><path class="c" d="M90 54 L58 54"/>','<circle cx="30" cy="34" r="7"/><path d="M30 42 L32 74 L56 74 L68 80 M32 50 L56 54"/>'],
+facepull:['<path d="M88 8 L88 92 M80 92 L96 92"/><path class="c" d="M88 22 L56 32"/>','<circle cx="40" cy="22" r="7"/><path d="M40 30 L40 62 L34 90 M40 62 L46 90 M40 38 L56 32 M40 40 L54 36"/>'],
+curl:['<rect x="34" y="28" width="12" height="7" rx="2"/><rect x="54" y="28" width="12" height="7" rx="2"/>','<circle cx="50" cy="14" r="7"/><path d="M50 22 L50 58 L44 90 M50 58 L56 90 M50 28 L40 46 L40 34 M50 28 L60 46 L60 34"/>'],
+plancha:['<path d="M6 90 L94 90"/>','<circle cx="22" cy="56" r="7"/><path d="M30 60 L60 70 L72 88 L90 78 M32 62 L30 90"/>'],
+trotadora:['<path d="M10 86 L88 72 M88 72 L90 30 L76 30 M14 92 L14 86"/>','<circle cx="54" cy="18" r="7"/><path d="M54 26 L52 50 L42 76 M52 50 L64 74 M54 32 L44 44 M54 32 L66 42"/>'],
+puente:['<path d="M6 90 L94 90"/><rect x="46" y="50" width="14" height="7" rx="2"/>','<circle cx="16" cy="80" r="7"/><path d="M24 82 L54 62 L70 66 L74 88 M30 80 L44 88"/>'],
+rdl:['<rect x="58" y="70" width="12" height="7" rx="2"/>','<circle cx="72" cy="24" r="7"/><path d="M66 30 L36 46 L40 68 L38 90 M56 36 L64 70"/>'],
+femoral:['<path d="M26 26 L28 64 L58 64 M44 64 L44 90 M20 90 L64 90"/><circle cx="70" cy="80" r="5"/>','<circle cx="30" cy="18" r="7"/><path d="M30 26 L32 60 L58 60 L64 82 M32 38 L48 50"/>'],
+patada:['<path d="M10 8 L10 92 M4 92 L18 92"/><path class="c" d="M10 78 L30 78"/>','<circle cx="60" cy="18" r="7"/><path d="M58 26 L54 54 L60 90 M54 54 L32 76 M58 32 L74 44"/>'],
+deadbug:['<path d="M6 90 L94 90"/>','<circle cx="16" cy="78" r="7"/><path d="M24 80 L60 80 M30 80 L34 52 M60 80 L70 58 L84 58 M60 80 L90 76"/>'],
+pecho:['<path d="M24 20 L26 66 L50 66 M38 66 L38 90 M18 90 L58 90 M80 28 L80 58"/>','<circle cx="30" cy="14" r="7"/><path d="M30 22 L32 62 L54 62 L58 86 M32 34 L78 40"/>'],
+hombros:['<path d="M34 62 L66 62"/><rect x="22" y="8" width="12" height="7" rx="2"/><rect x="66" y="8" width="12" height="7" rx="2"/>','<circle cx="50" cy="30" r="7"/><path d="M50 38 L50 60 M50 44 L34 40 L28 16 M50 44 L66 40 L72 16 M50 60 L40 72 L40 90 M50 60 L60 72 L60 90"/>'],
+laterales:['<rect x="10" y="33" width="12" height="7" rx="2"/><rect x="78" y="33" width="12" height="7" rx="2"/>','<circle cx="50" cy="16" r="7"/><path d="M50 24 L50 58 L44 90 M50 58 L56 90 M50 30 L22 36 M50 30 L78 36"/>'],
+triceps:['<path d="M86 6 L86 92 M80 92 L94 92"/><path class="c" d="M86 14 L60 62"/>','<circle cx="44" cy="16" r="7"/><path d="M46 24 L48 58 L42 90 M48 58 L54 90 M48 30 L58 44 L60 62"/>'],
+pallof:['<path d="M10 8 L10 92 M4 92 L18 92"/><path class="c" d="M10 46 L74 46"/>','<circle cx="58" cy="16" r="7"/><path d="M58 24 L58 58 L52 90 M58 58 L64 90 M58 32 L76 46"/>'],
+eliptica:['<path d="M12 86 L88 86 M72 86 L66 30 L60 18 M28 72 L56 62"/>','<circle cx="46" cy="16" r="7"/><path d="M46 24 L44 52 L34 72 M44 52 L56 64 M46 30 L60 22"/>']
+};
+const pic=key=>IC[key]?`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><g class="m">${IC[key][0]}</g><g class="f">${IC[key][1]}</g></svg>`:"";
+const K="mi-rutina-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur=st._tab||"d1";
+if(!st._ph)st._ph="inicio";
+const n=e=>e[1]===0?1:(st._ph==="inicio"?Math.min(2,e[1]):e[1]);
+const k=(d,i,s)=>`c-${d}-${i}-${s}`;
+function prog(d){let t=0,c=0;d.ex.forEach((e,i)=>{for(let s=0;s<n(e);s++){t++;if(st[k(d.id,i,s)])c++}});return[c,t]}
+function phase(){document.querySelectorAll(".phase button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ph===st._ph))}
+function tabs(){document.getElementById("tabs").innerHTML=DAYS.map(d=>{const p=prog(d);return`<button role="tab" aria-selected="${d.id===cur}" data-d="${d.id}">${d.ab}${p[0]===p[1]?" ✓":""}<b>${esc(d.t)}</b></button>`}).join("")}
+function isDone(d,i){const e=d.ex[i];for(let s=0;s<n(e);s++)if(!st[k(d.id,i,s)])return false;return true}
+function view(){
+ const d=DAYS.find(x=>x.id===cur);
+ document.getElementById("view").innerHTML=`<div class="top"><h2>${esc(d.t)}</h2><span class="pct" id="pct"></span></div><div class="bar"><i id="bar"></i></div><div class="tip">${esc(d.tip)} ${st._ph==="inicio"?"Semanas 1–2: 2 series de todo, pesos livianos para aprender la técnica.":""}</div><ul>${d.ex.map((e,i)=>{const cardio=e[1]===0,ns=n(e);return`<li class="${isDone(d,i)?"done":""}${cardio?" cardio":""}" data-i="${i}"><div class="row"><button class="chk" data-all="${i}" aria-label="Marcar ${esc(e[0])} completo">✓</button><div class="txt"><div class="nm">${esc(e[0])}</div><div class="meta"><b>${cardio?esc(e[2]):ns+" × "+esc(e[2])}</b></div>${e[3]?`<div class="how">${esc(e[3])}</div>`:""}${e[4]?`<div class="ref">Para partir: <b>${esc(e[4])}</b></div>`:""}${e[5]?`<a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[5])}" target="_blank" rel="noopener">▶ Ver cómo se hace</a>`:""}</div>${pic(e[6])}</div>${!cardio&&ns>1?`<div class="sets">${[...Array(ns)].map((_,s)=>`<button class="set" data-i="${i}" data-s="${s}" aria-pressed="${!!st[k(d.id,i,s)]}" aria-label="Serie ${s+1}">${s+1}</button>`).join("")}</div>`:""}<div class="wt"><input id="w-${d.id}-${i}" data-w="${i}" placeholder="${cardio?"Minutos y máquina (opcional)":"Peso que usé (opcional)"}" value="${esc(st["w-"+d.id+"-"+i]||"")}" aria-label="Anotación de ${esc(e[0])}"></div></li>`}).join("")}</ul><div class="foot"><button id="new">Empezar semana nueva</button><div class="ask" id="ask"><span>¿Borrar las marcas de los 4 días? Los pesos anotados se mantienen.</span><button class="y" id="yes">Sí, semana nueva</button><button id="no">Cancelar</button></div></div>`;
+ upd(d);
+}
+function upd(d){const p=prog(d);document.getElementById("pct").textContent=`${p[0]}/${p[1]}`;document.getElementById("bar").style.width=(p[0]/p[1]*100)+"%";document.querySelectorAll("li[data-i]").forEach(li=>li.classList.toggle("done",isDone(d,+li.dataset.i)));tabs()}
+document.querySelector(".phase").addEventListener("click",ev=>{const b=ev.target.closest("button[data-ph]");if(!b)return;st._ph=b.dataset.ph;save();phase();tabs();view()});
+document.getElementById("tabs").addEventListener("click",ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;cur=b.dataset.d;st._tab=cur;save();tabs();view();scrollTo({top:0})});
+document.getElementById("view").addEventListener("click",ev=>{
+ const d=DAYS.find(x=>x.id===cur),s=ev.target.closest(".set"),a=ev.target.closest("[data-all]");
+ if(s){const key=k(d.id,s.dataset.i,s.dataset.s);if(st[key])delete st[key];else st[key]=1;s.setAttribute("aria-pressed",!!st[key]);save();upd(d);return}
+ if(a){const i=+a.dataset.all,e=d.ex[i],all=isDone(d,i);for(let x=0;x<n(e);x++){if(all)delete st[k(d.id,i,x)];else st[k(d.id,i,x)]=1}save();document.querySelectorAll(`.set[data-i="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",!all));upd(d);return}
+ if(ev.target.id==="new"){document.getElementById("ask").classList.add("on");return}
+ if(ev.target.id==="no"){document.getElementById("ask").classList.remove("on");return}
+ if(ev.target.id==="yes"){Object.keys(st).forEach(x=>{if(x.startsWith("c-"))delete st[x]});cur="d1";st._tab=cur;save();tabs();view();scrollTo({top:0})}
+});
+document.getElementById("view").addEventListener("input",ev=>{const w=ev.target.dataset.w;if(w==null)return;const key="w-"+cur+"-"+w;if(ev.target.value)st[key]=ev.target.value;else delete st[key];save()});
+phase();tabs();view();
+}
+</script>
+</body>
+</html>
